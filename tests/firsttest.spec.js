@@ -45,7 +45,7 @@ const orderConfirmation = page.locator("//h1[text()=' Thankyou for the order. ']
 await expect (orderConfirmation).toBeVisible({timeout:5000});
 });
 
-test.only('updates the preferred color scheme when emulated', async ({ page }) => {
+test('updates the preferred color scheme when emulated', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect
     .poll(() => page.evaluate(() => window.matchMedia('(prefers-color-scheme: dark)').matches))
