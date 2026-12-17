@@ -8,8 +8,10 @@ test.describe('E-Commerce Application Tests', () => {
   test.beforeEach(async ({ page }) => {
     indexPage = new IndexPage(page);
     let URL='https://rahulshettyacademy.com/client';
-    let email='anshika@gmail.com';
-    let password='Iamking@000';
+    // let email='anshika@gmail.com';
+    // let password='Iamking@000';
+    let email=process.env.USER_EMAIL;
+    let password=process.env.USER_PASSWORD;
     await indexPage.loginPage.login(URL, email, password);
   });
 
